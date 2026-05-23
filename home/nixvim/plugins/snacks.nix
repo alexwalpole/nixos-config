@@ -66,7 +66,7 @@
       {
         mode = "n";
         key = "<C-p>";
-        action.__raw = "function() require('snacks').picker.git_files() end";
+        action.__raw = "function() require('snacks').picker.git_files({ cmd_args = { '--', ':(exclude).agents/' } }) end";
         options.desc = "Snacks git files";
       }
       {
@@ -123,6 +123,12 @@
       settings.picker.sources.explorer.win.list.wo = {
         number = true;
         relativenumber = true;
+      };
+      settings.picker = {
+        exclude = [
+          ".agents"
+          ".claude"
+        ];
       };
       settings.picker.sources.explorer.layout.layout.width = 0.3;
       settings.picker.sources.explorer.layout.auto_hide = {
