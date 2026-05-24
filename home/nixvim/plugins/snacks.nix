@@ -119,7 +119,11 @@
     plugins.snacks = {
       enable = true;
       settings.picker.ui_select = true;
-      settings.picker.sources.explorer.layout.layout.position = "right";
+      settings.picker.formatters.file.min_width = 1000;
+      settings.picker.sources.explorer.win.list.wo = {
+        number = true;
+        relativenumber = true;
+      };
       settings.picker.sources.explorer.layout.layout.width = 0.3;
       settings.picker.sources.explorer.layout.auto_hide = {
         # this is fucked up
