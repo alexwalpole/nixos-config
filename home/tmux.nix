@@ -4,6 +4,8 @@ let
   extraConfig = ''
     set -g base-index 1
     set -g mouse on
+    # sort sessions by name by default
+    bind s choose-tree -sZ -O name
 
     set-option -g status-position top
     set -g set-titles on
