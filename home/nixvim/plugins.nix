@@ -33,6 +33,7 @@
       pkg:
       builtins.elem (lib.getName pkg) [
         "copilot.vim"
+        "vivaldi"
       ];
   };
 }

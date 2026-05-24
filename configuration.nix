@@ -164,7 +164,6 @@
     steam
     nil
     linuxKernel.packages.linux_zen.xone
-    google-chrome
     openrazer-daemon
     polychromatic
     discord

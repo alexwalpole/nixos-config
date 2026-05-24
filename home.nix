@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
   theme = "tokyonight";
 in
@@ -17,6 +17,7 @@ in
     ./home/bat.nix
     ./home/delta.nix
     ./home/i3.nix
+    ./home/vivaldi.nix
   ];
 
   ghostty.theme = theme;
@@ -30,6 +31,12 @@ in
   # want to update the value, then make sure to first check the Home Manager
   # release notes.
   home.stateVersion = "24.11"; # Please read the comment before changing.
+
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "vivaldi"
+    ];
 
   # The home.packages option allows you to install Nix packages into your
   # environment.
@@ -48,7 +55,7 @@ in
     # # configuration. For example, this adds a command 'my-hello' to your
     # # environment:
     # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
+
     # '')
     bat
     gh
