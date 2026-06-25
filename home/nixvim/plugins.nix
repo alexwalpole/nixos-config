@@ -25,6 +25,8 @@
       copilot-vim.enable = true;
       debugprint.enable = true;
       abolish.enable = true;
+      octo.enable = true;
+      gitsigns.enable = true;
       # TODO: vim.keymap.set('i', '<C-l>', '<Plug>(copilot-accept-word)')
 
       vim-dadbod-ui.enable = true;
