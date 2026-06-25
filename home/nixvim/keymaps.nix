@@ -210,6 +210,20 @@ in
         options.desc = "Don't add paragraph jump backward to jumplist";
         options.silent = true;
       }
+      {
+        mode = "n";
+        key = "[e";
+        action = "<cmd>lua vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })<CR>";
+        options.desc = "Jump to previous error";
+        options.silent = true;
+      }
+      {
+        mode = "n";
+        key = "]e";
+        action = "<cmd>lua vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })<CR>";
+        options.desc = "Jump to next error";
+        options.silent = true;
+      }
 
     ]
     ++ disabledArrows;
