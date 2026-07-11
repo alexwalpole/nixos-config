@@ -52,7 +52,15 @@
           fish_lsp.enable = true;
           ts_ls = {
             enable = true;
+            extraOptions = {
+              init_options = {
+                preferences = {
+                  maximumHoverLength = 99999;
+                };
+              };
+            };
             settings = {
+
               completions = {
                 # Maybe i'm an idiot but it was not obvious i needed to explicitly
                 # enable this to get function call completions working properly
