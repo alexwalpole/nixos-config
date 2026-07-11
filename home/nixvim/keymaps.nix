@@ -147,6 +147,23 @@ in
         action = ":%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<Left><Left><Left>";
         options.desc = "Substitute word under cursor";
       }
+      {
+
+        mode = "n";
+        key = "<leader>ym";
+        action.__raw = ''
+          function()
+            local register = '"'
+            vim.fn.setreg(register,"")
+            -- vim.cmd('silent! g//y A')
+            -- we have the [[]] as a way to define string literal, easier for 
+            -- writing vimscript in lua
+            -- "a" arg is for append
+            vim.cmd([[silent! %s//\=setreg(']] .. register .. [[', submatch(0)."\n", "a")/ng]])
+          end
+        '';
+        options.desc = "Copies matches to default register";
+      }
       # {
       #   mode = "i";
       #   key = "(<CR>";
