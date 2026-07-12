@@ -16,7 +16,7 @@
       }
       {
         mode = "n";
-        key = "<C-y>";
+        key = "<leader>1";
         action.__raw = "function() require('harpoon'):list():select(1) end";
         options.desc = "Harpoon Select File 1";
       }
@@ -24,7 +24,7 @@
       # vim.keymap.set("n", "<C-t>", function() harpoon:list():select(2) end)
       {
         mode = "n";
-        key = "<C-t>";
+        key = "<leader>2";
         action.__raw = "function() require('harpoon'):list():select(2) end";
         options.desc = "Harpoon Select File 2";
       }
@@ -32,7 +32,7 @@
       # vim.keymap.set("n", "<C-n>", function() harpoon:list():select(3) end)
       {
         mode = "n";
-        key = "<C-n>";
+        key = "<leader>3";
         action.__raw = "function() require('harpoon'):list():select(3) end";
         options.desc = "Harpoon Select File 3";
       }
@@ -40,7 +40,7 @@
       # vim.keymap.set("n", "<C-s>", function() harpoon:list():select(4) end)
       {
         mode = "n";
-        key = "<C-s>";
+        key = "<leader>4";
         action.__raw = "function() require('harpoon'):list():select(4) end";
         options.desc = "Harpoon Select File 4";
       }
