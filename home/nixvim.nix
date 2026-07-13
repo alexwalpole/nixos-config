@@ -36,8 +36,10 @@ in
     theme = pkgs.lib.mkOption {
       type = pkgs.lib.types.enum [
         "tokyonight"
+        "tokyonight-moon"
         "catppuccin"
         "catppuccin-frappe"
+        "catppuccin-latte"
         "nightfox"
         "dawnfox"
         "rose-pine"
@@ -48,6 +50,7 @@ in
         "gruvbox"
         "gruvbox-material"
         "nord"
+        "default"
       ];
       default = "tokyonight";
       description = "Theme for Nixvim.";

@@ -1,7 +1,8 @@
 { pkgs, config, ... }:
 let
   themeArgToGhosttyTheme = {
-    tokyonight = "TokyoNight Moon";
+    tokyonight = "TokyoNight";
+    tokyonight-moon ="TokyoNight Moon"; 
     catpuccin-mocha = "Catppuccin Mocha";
     catppuccin = "Catppuccin Mocha";
     catppuccin-latte = "Catppuccin Latte";
@@ -19,6 +20,7 @@ let
     gruvbox = "Gruvbox Dark";
     gruvbox-material = "Gruvbox Material Dark";
     nord = "Nord";
+    default = "Nvim Light";
   };
 
 in
