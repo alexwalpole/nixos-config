@@ -53,6 +53,12 @@
           ts_ls = {
             enable = true;
             extraOptions = {
+              on_attach.__raw = ''
+                function(client, bufnr)
+                  client.server_capabilities.documentFormattingProvider = false
+                  client.server_capabilities.documentRangeFormattingProvider = false
+                end
+              '';
               init_options = {
                 preferences = {
                   maximumHoverLength = 99999;
