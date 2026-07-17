@@ -95,6 +95,13 @@ in
         action = "\"_dP";
         options.desc = "Paste without replacing clipboard";
       }
+      {
+        mode = "n";
+        key = "<leader>P";
+        action = ":put<CR>";
+        options.desc = "Paste below as new line";
+        options.silent = true;
+      }
 
       {
         mode = "n";
