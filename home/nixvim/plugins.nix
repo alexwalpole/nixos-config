@@ -15,6 +15,7 @@
     ./plugins/cmp.nix
     ./plugins/lualine.nix
     ./plugins/dap.nix
+    ./plugins/gitsigns.nix
   ];
 
   programs.nixvim = {
@@ -26,7 +27,6 @@
       debugprint.enable = true;
       abolish.enable = true;
       octo.enable = true;
-      gitsigns.enable = true;
       trouble.enable = true;
       # TODO: vim.keymap.set('i', '<C-l>', '<Plug>(copilot-accept-word)')
 
