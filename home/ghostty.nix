@@ -21,6 +21,7 @@ let
     gruvbox-material = "Gruvbox Material Dark";
     nord = "Nord";
     default = "Nvim Light";
+    vague = "Vague";
   };
 
 in

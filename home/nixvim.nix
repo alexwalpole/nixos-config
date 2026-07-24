@@ -51,6 +51,7 @@ in
         "gruvbox-material"
         "nord"
         "default"
+        "vague"
       ];
       default = "tokyonight";
       description = "Theme for Nixvim.";
@@ -60,17 +61,18 @@ in
     programs.nixvim.enable = true;
 
     programs.nixvim = {
-      colorschemes."tokyonight".enable = true;
-      colorschemes."catppuccin".enable = true;
-      colorschemes."nightfox".enable = true;
-      colorschemes."rose-pine".enable = true;
-      colorschemes."kanagawa".enable = true;
-      colorschemes."dracula".enable = true;
-      colorschemes."oxocarbon".enable = true;
-      colorschemes."melange".enable = true;
-      colorschemes."gruvbox".enable = true;
-      colorschemes."gruvbox-material".enable = true;
-      colorschemes."nord".enable = true;
+      colorschemes.tokyonight.enable = true;
+      colorschemes.catppuccin.enable = true;
+      colorschemes.nightfox.enable = true;
+      colorschemes.rose-pine.enable = true;
+      colorschemes.kanagawa.enable = true;
+      colorschemes.dracula.enable = true;
+      colorschemes.oxocarbon.enable = true;
+      colorschemes.melange.enable = true;
+      colorschemes.gruvbox.enable = true;
+      colorschemes.gruvbox-material.enable = true;
+      colorschemes.nord.enable = true;
+      colorschemes.vague.enable = true;
       colorscheme = lib.mkForce config.nixvim.theme;
 
       extraConfigLua = ''
