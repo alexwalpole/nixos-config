@@ -16,6 +16,7 @@
     ./plugins/lualine.nix
     ./plugins/dap.nix
     ./plugins/gitsigns.nix
+    ./plugins/copilot.nix
   ];
 
   programs.nixvim = {
@@ -23,7 +24,6 @@
       web-devicons.enable = true;
       # vim-closer.enable = true;
       vim-surround.enable = true;
-      copilot-vim.enable = true;
       debugprint.enable = true;
       abolish.enable = true;
       octo.enable = true;
