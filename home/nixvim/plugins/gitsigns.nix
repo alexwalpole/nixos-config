@@ -8,7 +8,7 @@
         key = "[c";
         action.__raw = ''
           function()
-            vim.cmd.Gitsigns("prev_hunk")
+            vim.cmd.Gitsigns("prev_hunk", { target = 'all' })
           end
         '';
       }
@@ -18,7 +18,7 @@
         key = "]c";
         action.__raw = ''
           function()
-            vim.cmd.Gitsigns("next_hunk")
+            vim.cmd.Gitsigns("next_hunk", { target = 'all' })
           end
         '';
       }
