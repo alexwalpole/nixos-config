@@ -144,9 +144,33 @@
       settings.notify.enabled = true;
       settings.rename.enabled = true;
       settings.dashboard = {
-        # preset = { header = ""; };
+        # this is essentially the defaults except with { section = startup } omitted
+        # as it has a dep on lazy.stats
+        preset = {
+          header = ''
+            ██╗  ██╗███████╗██╗   ██╗██╗   ██╗██╗   ██╗██╗   ██╗██╗   ██╗
+            ██║  ██║██╔════╝╚██╗ ██╔╝╚██╗ ██╔╝╚██╗ ██╔╝╚██╗ ██╔╝╚██╗ ██╔╝
+            ███████║█████╗   ╚████╔╝  ╚████╔╝  ╚████╔╝  ╚████╔╝  ╚████╔╝ 
+            ██╔══██║██╔══╝    ╚██╔╝    ╚██╔╝    ╚██╔╝    ╚██╔╝    ╚██╔╝  
+            ██║  ██║███████╗   ██║      ██║      ██║      ██║      ██║   
+            ╚═╝  ╚═╝╚══════╝   ╚═╝      ╚═╝      ╚═╝      ╚═╝      ╚═╝   
+          '';
+        };
         sections = [
           { section = "header"; }
+          # {
+          #   section = "keys";
+          #   gap = 1;
+          #   padding = 1;
+          # }
+          {
+            icon = " ";
+            title = "Recent Files";
+            cwd = true;
+            section = "recent_files";
+            indent = 2;
+            padding = 1;
+          }
         ];
       };
     };
