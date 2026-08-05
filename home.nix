@@ -56,7 +56,13 @@ in
     # # environment:
     # (pkgs.writeShellScriptBin "my-hello" ''
 
+
     # '')
+
+
+    nerd-fonts.iosevka
+    nerd-fonts.jetbrains-mono
+
     bat
     btop
     delta
