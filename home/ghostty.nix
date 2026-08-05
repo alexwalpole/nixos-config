@@ -47,6 +47,13 @@ in
         window-height = 40;
         window-width = 140;
         font-size = 18;
+        font-feature = ["-calt" "-liga" "-dlig"];
+        font-family = "Iosevka Nerd Font Mono";
+        font-style = "Medium";
+        font-style-bold = "Bold";
+        font-style-italic = "Medium Italic";
+        font-style-bold-italic = "Bold Italic";
+        adjust-cell-height = 18;
         command = "${config.home.profileDirectory}/bin/fish --login --interactive";
       };
     };
