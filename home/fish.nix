@@ -34,6 +34,8 @@
       };
 
       shellAbbrs = {
+        gbg = "git bisect good";
+        gbb = "git bisect bad";
         gcm = "git commit -m";
         gcob = "git checkout -b";
         gco = "git checkout";
