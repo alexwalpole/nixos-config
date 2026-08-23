@@ -2,7 +2,7 @@
 let
   themeArgToGhosttyTheme = {
     tokyonight = "TokyoNight";
-    tokyonight-moon ="TokyoNight Moon"; 
+    tokyonight-moon = "TokyoNight Moon";
     catpuccin-mocha = "Catppuccin Mocha";
     catppuccin = "Catppuccin Mocha";
     catppuccin-latte = "Catppuccin Latte";
@@ -47,13 +47,18 @@ in
         window-height = 40;
         window-width = 140;
         font-size = 18;
-        font-feature = ["-calt" "-liga" "-dlig"];
+        font-feature = [
+          "-calt"
+          "-liga"
+          "-dlig"
+        ];
         font-family = "Iosevka Nerd Font Mono";
+        # font-family = "JetBrainsMono Nerd Font Mono";
         font-style = "Medium";
         font-style-bold = "Bold";
         font-style-italic = "Medium Italic";
         font-style-bold-italic = "Bold Italic";
-        adjust-cell-height = 18;
+        adjust-cell-height = 16;
         command = "${config.home.profileDirectory}/bin/fish --login --interactive";
       };
     };
