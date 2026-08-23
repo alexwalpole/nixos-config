@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 let
-  theme = "tokyonight";
+  theme = "rose-pine";
 in
 {
   # Home Manager needs a bit of information about you and the paths it should
