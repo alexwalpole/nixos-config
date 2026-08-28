@@ -6,20 +6,60 @@
 {
 
   programs.nixvim = {
-    # keymaps = {
-    #   normal = {
-    #     ["<leader>db"] = "DapToggleBreakpoint";
-    #     ["<leader>dc"] = "DapContinue";
-    #     ["<leader>di"] = "DapStepInto";
-    #     ["<leader>do"] = "DapStepOver";
-    #     ["<leader>dO"] = "DapStepOut";
-    #     ["<leader>dr"] = "DapRestartFrame";
-    #     ["<leader>dl"] = "DapRunLast";
-    #     ["<leader>du"] = "DapUp";
-    #     ["<leader>dd"] = "DapDown";
-    #     ["<leader>dt"] = "DapTerminate";
-    #   };
-    # };
+    keymaps = [
+      {
+        key = "<leader>db";
+        action = ":DapToggleBreakpoint";
+        mode = "n";
+      }
+      {
+        key = "<leader>dc";
+        action = ":DapContinue";
+        mode = "n";
+      }
+      {
+        key = "<leader>di";
+        action = ":DapStepInto";
+        mode = "n";
+      }
+
+      {
+        key = "<leader>do";
+        action = ":DapStepOver";
+        mode = "n";
+      }
+
+      {
+        key = "<leader>dO";
+        action = ":DapStepOut";
+        mode = "n";
+      }
+      {
+        key = "<leader>dr";
+        action = ":DapRestartFrame";
+        mode = "n";
+      }
+      {
+        key = "<leader>dl";
+        action = ":DapRunLast";
+        mode = "n";
+      }
+      {
+        key = "<leader>du";
+        action = ":DapUp";
+        mode = "n";
+      }
+      {
+        key = "<leader>dd";
+        action = ":DapDown";
+        mode = "n";
+      }
+      {
+        key = "<leader>dt";
+        action = ":DapTerminate";
+        mode = "n";
+      }
+    ];
     plugins = {
 
       neotest.enable = true;
