@@ -8,6 +8,8 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../configuration/localisation.nix
+    ../configuration/xserver.nix
     ../configuration/suspend-then-hibernate.nix
     <home-manager/nixos>
   ];
@@ -21,7 +23,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # fixing my random scaling issues
-  services.xserver.dpi = 192;
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -31,64 +32,6 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
-
-  # Set your time zone.
-  time.timeZone = "America/New_York";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
-  # services.displayManager.defaultSession = "none+i3";
-  services.displayManager.defaultSession = "xfce+i3";
-  programs.i3lock.enable = true; # default i3 screen locker
-
-  # Enable the X11 windowing system.
-  services.xserver = {
-    enable = true;
-    desktopManager = {
-      xterm.enable = false;
-      xfce = {
-        enable = true;
-        noDesktop = true;
-        enableXfwm = false;
-      };
-    };
-    windowManager.i3 = {
-      enable = true;
-      extraPackages = with pkgs; [
-        dmenu
-        i3status
-        i3lock
-      ];
-    };
-    # GNOME Desktop Environment.
-    desktopManager.gnome.enable = false;
-    displayManager.gdm.enable = false;
-  };
-  # touchpad scrolling
-  services.xserver.libinput = {
-    enable = true;
-    touchpad.naturalScrolling = true;
-    # additionalOptions = ''MatchIsTouchpad "on"'';
-  };
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-    options = "caps:swapescape";
-  };
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -110,8 +53,6 @@
   };
 
   hardware.enableRedistributableFirmware = true;
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
 
   # home-manager.users."alexwalpole" = {
   #   pkgs, ...
