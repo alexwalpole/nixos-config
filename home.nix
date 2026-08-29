@@ -70,6 +70,10 @@ in
     vscode-js-debug
     duckdb
     docker
+
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.iosevka
+    nerd-fonts.hack
   ];
 
   programs.pay-respects.enable = true;
