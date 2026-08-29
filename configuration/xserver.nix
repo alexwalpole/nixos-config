@@ -10,20 +10,6 @@
 
   services.xserver = {
     enable = true;
-    dpi = 192;
-
-    # // keyboard
-    xkb = {
-      layout = "us";
-      variant = "";
-      options = "caps:swapescape,altwin:swap_lalt_lwin";
-    };
-
-    libinput = {
-      enable = true;
-      touchpad.naturalScrolling = true;
-      # additionalOptions = ''MatchIsTouchpad "on"'';
-    };
 
     desktopManager = {
       xterm.enable = false;
@@ -35,6 +21,7 @@
         enableXfwm = false;
       };
     };
+
     windowManager.i3 = {
       enable = true;
       extraPackages = with pkgs; [
