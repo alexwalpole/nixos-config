@@ -248,6 +248,13 @@ in
         options.desc = "Jump to next error";
         options.silent = true;
       }
+      {
+        mode = "n";
+        key = "<leader>rs";
+        action = ":resize<CR>";
+        options.desc = "resize current buffer to fit window";
+        options.silent = true;
+      }
 
     ]
     ++ disabledArrows;
