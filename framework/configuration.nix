@@ -50,7 +50,7 @@
     LC_TIME = "en_US.UTF-8";
   };
   # services.displayManager.defaultSession = "none+i3";
-  services.displayManager.defaultSession = "xfce+13";
+  services.displayManager.defaultSession = "xfce+i3";
   programs.i3lock.enable = true; # default i3 screen locker
 
   # Enable the X11 windowing system.
@@ -65,7 +65,7 @@
       };
     };
     windowManager.i3 = {
-      enable = false;
+      enable = true;
       extraPackages = with pkgs; [
         dmenu
         i3status
