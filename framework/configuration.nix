@@ -5,20 +5,23 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ../configuration/suspend-then-hibernate.nix
     <home-manager/nixos>
-    ];
+  ];
 
   # Bootloader.
-  boot.loader.systemd-boot = { 
-      enable = true;
-      configurationLimit = 5; # bootmenu items
-      consoleMode = "max";
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 5; # bootmenu items
+    consoleMode = "max";
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # fixing my random scaling issues
+  services.xserver.dpi = 192;
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -46,28 +49,45 @@
     LC_TELEPHONE = "en_US.UTF-8";
     LC_TIME = "en_US.UTF-8";
   };
+  # services.displayManager.defaultSession = "none+i3";
+  services.displayManager.defaultSession = "xfce+13";
+  programs.i3lock.enable = true; # default i3 screen locker
 
   # Enable the X11 windowing system.
   services.xserver = {
     enable = true;
+    desktopManager = {
+      xterm.enable = false;
+      xfce = {
+        enable = true;
+        noDesktop = true;
+        enableXfwm = false;
+      };
+    };
     windowManager.i3 = {
-      enable = true;
+      enable = false;
       extraPackages = with pkgs; [
         dmenu
         i3status
         i3lock
       ];
     };
-    # Enable the GNOME Desktop Environment.
-    desktopManager.gnome.enable = true;
-    displayManager.gdm.enable = true;
+    # GNOME Desktop Environment.
+    desktopManager.gnome.enable = false;
+    displayManager.gdm.enable = false;
   };
-
+  # touchpad scrolling
+  services.xserver.libinput = {
+    enable = true;
+    touchpad.naturalScrolling = true;
+    # additionalOptions = ''MatchIsTouchpad "on"'';
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
     variant = "";
+    options = "caps:swapescape";
   };
 
   # Enable CUPS to print documents.
@@ -89,6 +109,7 @@
     #media-session.enable = true;
   };
 
+  hardware.enableRedistributableFirmware = true;
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
@@ -104,9 +125,13 @@
   users.users."alexwalpole" = {
     isNormalUser = true;
     description = "Alex Walpole";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
-    #  thunderbird
+      nautilus
+      #  thunderbird
     ];
   };
 
@@ -120,11 +145,33 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
-  home-manager
+    #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    #  wget
+    home-manager
   ];
 
+  services.blueman.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings = {
+      General = {
+        # Shows battery charge of connected devices on supported
+        # Bluetooth adapters. Defaults to 'false'.
+        Experimental = true;
+        # When enabled other devices can connect faster to us, however
+        # the tradeoff is increased power consumption. Defaults to
+        # 'false'.
+        FastConnectable = true;
+      };
+      Policy = {
+        # Enable all controllers when they are found. This includes
+        # adapters present on start as well as adapters that are plugged
+        # in later on. Defaults to 'true'.
+        AutoEnable = true;
+      };
+    };
+  };
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
