@@ -11,6 +11,7 @@
     ../configuration/localisation.nix
     ../configuration/xserver.nix
     ../configuration/suspend-then-hibernate.nix
+    <nixos-hardware/framework/13-inch/amd-ai-300-series>
     <home-manager/nixos>
   ];
 
