@@ -29,8 +29,8 @@
       octo.enable = true;
       trouble.enable = true;
       # TODO: vim.keymap.set('i', '<C-l>', '<Plug>(copilot-accept-word)')
-
-      vim-dadbod-ui.enable = true;
+      no-neck-pain.enable = true;
+      vim-dadbod-ui.enable = false;
     };
     nixpkgs.config.allowUnfreePredicate =
       pkg:
