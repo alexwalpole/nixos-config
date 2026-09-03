@@ -17,6 +17,7 @@
     ./plugins/gitsigns.nix
     ./plugins/copilot.nix
     ./plugins/trouble.nix
+    ./plugins/no-neck-pain.nix
   ];
 
   programs.nixvim = {
@@ -29,7 +30,6 @@
       octo.enable = true;
       trouble.enable = true;
       # TODO: vim.keymap.set('i', '<C-l>', '<Plug>(copilot-accept-word)')
-      no-neck-pain.enable = true;
       vim-dadbod-ui.enable = false;
     };
     nixpkgs.config.allowUnfreePredicate =
