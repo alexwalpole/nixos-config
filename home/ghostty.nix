@@ -40,6 +40,7 @@ in
       enableFishIntegration = true;
       settings = {
         theme = themeArgToGhosttyTheme.${config.ghostty.theme};
+        window-decoration = "none";
         shell-integration = "fish";
         shell-integration-features = true;
         macos-titlebar-style = "hidden";
