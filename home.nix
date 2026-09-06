@@ -70,6 +70,7 @@ in
     vscode-js-debug
     duckdb
     docker
+    librewolf
 
     nerd-fonts.jetbrains-mono
     nerd-fonts.iosevka
