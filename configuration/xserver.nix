@@ -6,6 +6,11 @@
   programs.i3lock.enable = true; # default i3 screen locker
 
   services.displayManager.defaultSession = "xfce+i3";
+
+  environment.systemPackages = with pkgs; [
+    xfce.xfce4-pulseaudio-plugin # Provides panel control and keys integration
+  ];
+
   # --- end ---
 
   services.xserver = {
@@ -32,10 +37,10 @@
     };
 
     # GNOME Desktop Environment.
-    desktopManager.gnome.enable = false;
+    desktopManager.gnome.enable = true;
     displayManager = {
       # gnome related
-      gdm.enable = false;
+      gdm.enable = true;
 
       # lock (login) screen
       lightdm.greeters.slick.enable = true;
