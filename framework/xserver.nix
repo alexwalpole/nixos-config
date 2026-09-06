@@ -1,4 +1,3 @@
-{ pkgs, ... }:
 {
   services.xserver = {
     # // should be enabled elsewhere

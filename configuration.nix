@@ -43,7 +43,6 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
-
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -229,10 +228,10 @@
 
   hardware.openrazer.enable = true;
 
-  hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
-
   hardware.bluetooth = {
     enable = true;
+    # powers up the default Bluetooth controller on boot
+    powerOnBoot = true;
     settings = {
       General = {
         Name = "Hello";

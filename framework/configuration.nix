@@ -7,8 +7,8 @@
 {
   imports = [
     # Include the results of the hardware scan.
-    ./xserver.nix
     ./hardware-configuration.nix
+    ./xserver.nix
 
     ../configuration/xserver.nix
     ../configuration/networking.nix
