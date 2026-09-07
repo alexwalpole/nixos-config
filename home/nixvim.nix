@@ -65,6 +65,8 @@ in
       colorschemes.catppuccin.enable = true;
       colorschemes.nightfox.enable = true;
       colorschemes.rose-pine.enable = true;
+      colorschemes.rose-pine.settings.styles.italic = false; # not attractive IMO
+
       colorschemes.kanagawa.enable = true;
       colorschemes.dracula.enable = true;
       colorschemes.oxocarbon.enable = true;
