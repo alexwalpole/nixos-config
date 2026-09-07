@@ -18,8 +18,8 @@ let
     set -g status-right "[#(git -C #{pane_current_path} rev-parse --abbrev-ref HEAD)]"
     # set -g status-justify centre
     bind-key C-s set-option status
-    
-    
+
+
 
     set -g mode-style fg=brightyellow,bold,bg=default
     bind s choose-session -F "#[fg=green]» #{pane_current_path} #[fg=magenta](#(cd #{pane_current_path}; git rev-parse --abbrev-ref HEAD 2>/dev/null || echo 'no-git'))"
@@ -36,5 +36,21 @@ in
       terminal = "tmux-256color";
       extraConfig = extraConfig;
     };
+
+    xdg.configFile."/.tmuxp/nixos-config.yaml".text = ''
+      session_name: dev
+      start_directory: "~/nixos-config/"
+      windows:
+        - window_name: editor
+          panes:
+            - nvim
+        - window_name: lazygit
+          panes:
+            - lazygit
+        - window_name: terminal
+          panes:
+            - cowsay "hello"
+    '';
   };
+
 }
