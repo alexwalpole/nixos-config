@@ -9,7 +9,7 @@ let
     builtins.fetchGit {
       url = "https://github.com/nix-community/nixvim";
       # If you are not running an unstable channel of nixpkgs, select the corresponding branch of Nixvim
-      ref = "nixos-25.11";
+      ref = "nixos-26.05";
     }
   );
   homeDir = config.home.homeDirectory;
