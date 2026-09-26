@@ -15,7 +15,20 @@
       }
     ];
 
-    plugins.trouble.enable = true;
+    plugins.trouble = {
+      enable = true;
+      settings = {
+        modes = {
+          diagnostics = {
+            win = {
+              wo = {
+                wrap = true;
+              };
+            };
+          };
+        };
+      };
+    };
 
   };
 }
