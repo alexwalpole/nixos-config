@@ -43,6 +43,8 @@ in
         "nightfox"
         "dawnfox"
         "rose-pine"
+        "rose-pine-moon"
+        "rose-pine-dawn"
         "kanagawa"
         "dracula"
         "oxocarbon"

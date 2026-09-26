@@ -3,7 +3,7 @@ let
   themeArgToGhosttyTheme = {
     tokyonight = "TokyoNight";
     tokyonight-moon = "TokyoNight Moon";
-    catpuccin-mocha = "Catppuccin Mocha";
+    catppuccin-mocha = "Catppuccin Mocha";
     catppuccin = "Catppuccin Mocha";
     catppuccin-latte = "Catppuccin Latte";
     catppuccin-macchiato = "Catppuccin Macchiato";
