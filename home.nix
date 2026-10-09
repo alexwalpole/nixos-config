@@ -62,6 +62,7 @@ in
 
     nerd-fonts.iosevka
     nerd-fonts.jetbrains-mono
+    fira-mono
 
     bat
     btop
@@ -78,8 +79,6 @@ in
     docker
     librewolf
 
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.iosevka
     nerd-fonts.hack
   ];
 
