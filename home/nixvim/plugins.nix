@@ -21,6 +21,11 @@
   ];
 
   programs.nixvim = {
+    opts = {
+      spell = true;
+      spelllang = [ "en" ];
+    };
+
     plugins = {
       web-devicons.enable = true;
       # vim-closer.enable = true;
