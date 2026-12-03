@@ -9,6 +9,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./xserver.nix
+    ./networking.nix
 
     ../configuration/xserver.nix
     ../configuration/networking.nix
