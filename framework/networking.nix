@@ -7,7 +7,7 @@
     # is host name here rigth?
     # TODO make host name fucking dynamic from the main machine
     extraConfig = ''
-      Host nixos
+      Host uhh
         Hostname 192.168.1.123
         Port 22
         User user
