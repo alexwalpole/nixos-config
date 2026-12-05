@@ -35,6 +35,12 @@ in
 {
   programs.nixvim = {
     keymaps = [
+      {
+        mode = "n";
+        key = "<leader>ct";
+        action = ''<cmd>cexpr system("git --no-pager diff main...HEAD -U0 | awk '/^\\+\\+\\+ b\\// { sub(/^\\+\\+\\+ b\\//,\"\"); file=$0 } /^@@/ {split($3,a,\",\"); line=a[1]+0 } /^\\+/ && !/^\\+\\+\\+/ { if (tolower($0) ~ /todo/) print file \":\" line \": \" substr($0,2); line++ }'")<cr>'';
+        options.desc = "TODOs added since main (quickfix)";
+      }
       # {
       #   mode = "n";
       #   key = "<leader>pv";
@@ -246,6 +252,13 @@ in
         key = "]e";
         action = "<cmd>lua vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })<CR>";
         options.desc = "Jump to next error";
+        options.silent = true;
+      }
+      {
+        mode = "n";
+        key = "<leader>rs";
+        action = ":resize<CR>";
+        options.desc = "resize current buffer to fit window";
         options.silent = true;
       }
 

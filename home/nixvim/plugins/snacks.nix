@@ -144,11 +144,58 @@
       settings.notify.enabled = true;
       settings.rename.enabled = true;
       settings.dashboard = {
-        # preset = { header = ""; };
+        # this is essentially the defaults except with { section = startup } omitted
+        # as it has a dep on lazy.stats
+        preset = {
+          header = ''
+            ██╗  ██╗███████╗██╗   ██╗██╗   ██╗██╗   ██╗██╗   ██╗██╗   ██╗
+            ██║  ██║██╔════╝╚██╗ ██╔╝╚██╗ ██╔╝╚██╗ ██╔╝╚██╗ ██╔╝╚██╗ ██╔╝
+            ███████║█████╗   ╚████╔╝  ╚████╔╝  ╚████╔╝  ╚████╔╝  ╚████╔╝ 
+            ██╔══██║██╔══╝    ╚██╔╝    ╚██╔╝    ╚██╔╝    ╚██╔╝    ╚██╔╝  
+            ██║  ██║███████╗   ██║      ██║      ██║      ██║      ██║   
+            ╚═╝  ╚═╝╚══════╝   ╚═╝      ╚═╝      ╚═╝      ╚═╝      ╚═╝   
+          '';
+        };
         sections = [
           { section = "header"; }
+          # {
+          #   section = "keys";
+          #   gap = 1;
+          #   padding = 1;
+          # }
+          {
+            icon = " ";
+            title = "Recent Files";
+            cwd = true;
+            section = "recent_files";
+            indent = 2;
+            padding = 1;
+          }
         ];
       };
+
+      # autocmd below is AI generated
+      luaConfig.post = ''
+        local group = vim.api.nvim_create_augroup("CloseSnacksDashboard", { clear = true })
+        vim.api.nvim_create_autocmd("BufLeave", {
+          group = group,
+          pattern = "*",
+          callback = function(ev)
+            -- Check if the buffer we are leaving is the snacks dashboard
+            if vim.bo[ev.buf].filetype == "snacks_dashboard" then
+              -- Use vim.schedule to defer the deletion slightly.
+              -- This avoids breaking Neovim's internal window/buffer switching state.
+              vim.schedule(function()
+                if vim.api.nvim_buf_is_valid(ev.buf) then
+                  vim.api.nvim_buf_delete(ev.buf, { force = true })
+                end
+              end)
+            end
+          end,
+        })
+      '';
+
     };
+
   };
 }

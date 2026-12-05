@@ -25,6 +25,12 @@ in
       default = "tokyonight";
       description = "Theme for Nixvim.";
     };
+    syntaxTheme = pkgs.lib.mkOption {
+      type = pkgs.lib.types.str;
+      readOnly = true;
+      default = themeArgTransForm config.bat.theme;
+      description = "Resolved bat/delta syntax theme name.";
+    };
   };
   config = {
     programs.bat = {
@@ -79,7 +85,7 @@ in
       };
       config = {
         # theme = if config.bat.theme == "gruvbox-material" then "gruvbox-dark" else config.bat.theme;
-        theme = themeArgTransForm config.bat.theme;
+        theme = config.bat.syntaxTheme;
       };
     };
   };

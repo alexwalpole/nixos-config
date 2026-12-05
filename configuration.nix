@@ -43,6 +43,19 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # Enable the KDE Plasma Desktop Environment.
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager = {
+    sddm = {
+      enable = true;
+      wayland.enable = true;
+      # autoLogin.enable = true;
+      # autoLogin.user = "your-username";
+    };
+    sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
+    # defaultSession = "plasma-bigscreen-wayland";
+  };
+
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -80,11 +93,6 @@
         "a2dp_source"
       ];
     };
-  };
-
-  services.avahi = {
-
-    enable = true;
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -160,6 +168,9 @@
     (llama-cpp.override { cudaSupport = true; })
 
     devenv
+
+    kdePackages.plasma-bigscreen # unstable channel only
+    kdePackages.kdeconnect-kde # requires additional firewall config
   ];
 
   programs.steam = {

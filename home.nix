@@ -56,7 +56,14 @@ in
     # # environment:
     # (pkgs.writeShellScriptBin "my-hello" ''
 
+
     # '')
+
+
+    nerd-fonts.iosevka
+    nerd-fonts.jetbrains-mono
+    fira-mono
+
     bat
     btop
     delta
@@ -72,8 +79,6 @@ in
     docker
     librewolf
 
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.iosevka
     nerd-fonts.hack
   ];
 

@@ -1,7 +1,5 @@
 {
   services.xserver = {
-    # // should be enabled elsewhere
-    # enable = true;
     dpi = 192;
 
     xkb = {
@@ -12,8 +10,14 @@
 
     libinput = {
       enable = true;
-      touchpad.naturalScrolling = true;
+      touchpad = {
+        naturalScrolling = true;
+        # accelSpeed = "-0.5";
+        # accelProfile = "flat";
+        additionalOptions = ''
+          Option "ScrollPixelDistance" "40"
+        '';
+      };
     };
-
   };
 }

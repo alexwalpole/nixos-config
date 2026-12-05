@@ -27,6 +27,9 @@
       };
     };
 
+    windowManager.dwm = {
+      enable = true;
+    };
     windowManager.i3 = {
       enable = true;
       extraPackages = with pkgs; [

@@ -45,6 +45,27 @@
         options.desc = "Harpoon Select File 4";
       }
 
+      {
+        mode = "n";
+        key = "<leader>5";
+        action.__raw = "function() require('harpoon'):list():select(5) end";
+        options.desc = "Harpoon Select File 5";
+      }
+
+      {
+        mode = "n";
+        key = "<leader>6";
+        action.__raw = "function() require('harpoon'):list():select(6) end";
+        options.desc = "Harpoon Select File 6";
+      }
+
+      {
+        mode = "n";
+        key = "<leader>7";
+        action.__raw = "function() require('harpoon'):list():select(7) end";
+        options.desc = "Harpoon Select File 7";
+      }
+
       # vim.keymap.set("n", "<C-S-P>", function() harpoon:list():prev() end)
       # Note: <C-S-P> is usually written as <C-P> or <C-p> in Neovim/Vim, but if your terminal supports this exact chord, use it.
       # A common alternative for Ctrl+Shift+P is using the angle brackets as written.
