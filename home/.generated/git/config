@@ -1,0 +1,28 @@
+[core]
+	editor = "nvim"
+
+[credential "https://gist.github.com"]
+	helper = ""
+	helper = "/nix/store/fccwsyr21rhyz3jazgwc6ak8rjj3dhn8-gh-2.98.0/bin/gh auth git-credential"
+
+[credential "https://github.com"]
+	helper = ""
+	helper = "/nix/store/fccwsyr21rhyz3jazgwc6ak8rjj3dhn8-gh-2.98.0/bin/gh auth git-credential"
+
+[delta]
+	line-numbers = true
+	navigate = true
+	syntax-theme = "rose-pine"
+
+[interactive]
+	diffFilter = "/nix/store/ih0p4q04f6a5r3bgr03r4chbv79s9lj0-delta-0.19.2/bin/delta --color-only"
+
+[pager]
+	blame = "/nix/store/ih0p4q04f6a5r3bgr03r4chbv79s9lj0-delta-0.19.2/bin/delta"
+	diff = "/nix/store/ih0p4q04f6a5r3bgr03r4chbv79s9lj0-delta-0.19.2/bin/delta"
+	log = "/nix/store/ih0p4q04f6a5r3bgr03r4chbv79s9lj0-delta-0.19.2/bin/delta"
+	show = "/nix/store/ih0p4q04f6a5r3bgr03r4chbv79s9lj0-delta-0.19.2/bin/delta"
+
+[user]
+	email = "alexcwalpole@gmail.com"
+	name = "Alex Walpole"
